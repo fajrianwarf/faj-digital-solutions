@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Faj Digital Solutions - Automation & Messaging Solutions</title>
+
+  <meta
+    name="description"
+    content="Faj Digital Solutions provides simple digital automation, reminder systems, messaging tools, and web-based solutions for communities and small businesses."
+  />
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --text: #111827;
+      --muted: #6b7280;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-card li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-card li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-item span,
+    .contact-item a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      color: var(--primary);
+    }
+
+    .policy {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .policy h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    .policy h3:first-child {
+      margin-top: 0;
+    }
+
+    .policy p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 56px 24px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">Faj Digital Solutions</a>
+
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Simple Automation & Messaging Solutions</h1>
+
+        <p>
+          Faj Digital Solutions helps communities, small teams, and small businesses build simple
+          digital tools, scheduled reminder systems, and web-based automation.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Contact Us</a>
+          <a href="#services" class="btn btn-secondary">View Services</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>What We Provide</h3>
+        <ul>
+          <li>WhatsApp reminder system planning</li>
+          <li>Scheduled message automation</li>
+          <li>Simple web application development</li>
+          <li>Community and small business tools</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Services</h2>
+      <p class="section-desc">
+        We focus on practical digital solutions that are easy to use, easy to maintain,
+        and suitable for small-scale operational needs.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Messaging Automation</h3>
+          <p>
+            Planning and development of scheduled messaging systems for reminders,
+            notifications, and operational updates.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Web Application Development</h3>
+          <p>
+            Development of simple web-based tools such as dashboards, forms, admin panels,
+            and internal management systems.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Workflow Support</h3>
+          <p>
+            Helping teams structure simple workflows, user data, schedules, and automated
+            communication processes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About Faj Digital Solutions</h2>
+      <p class="section-desc">
+        Faj Digital Solutions is a small digital service initiative focused on building simple,
+        useful, and maintainable digital tools. Our work includes reminder systems,
+        web applications, automation support, and messaging-related solutions.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-desc">
+        For questions, collaboration, or service information, please contact us using
+        the details below.
+      </p>
+
+      <div class="contact-box">
+        <div class="contact-item">
+          <strong>Business Name</strong>
+          <span>Faj Digital Solutions</span>
+        </div>
+
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:your-email@example.com">fajrianwarfachrul@gmail.com</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <a href="tel:+62812XXXXXXXX">+62 851-1135-4456</a>
+        </div>
+
+        <div class="contact-item">
+          <strong>Location</strong>
+          <span>Indonesia</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2 class="section-title">Privacy Policy</h2>
+
+      <div class="policy">
+        <h3>Information We Collect</h3>
+        <p>
+          We may collect basic contact information such as name, phone number, email
+          address, and message content when users contact us or use our services.
+        </p>
+
+        <h3>How We Use Information</h3>
+        <p>
+          Information is used to provide services, respond to inquiries, send requested
+          reminders or notifications, and improve our digital solutions.
+        </p>
+
+        <h3>WhatsApp Communication</h3>
+        <p>
+          If users receive messages from us through WhatsApp, those messages are sent
+          for communication, reminder, notification, or service-related purposes.
+          Users may contact us to request changes or removal from future communication.
+        </p>
+
+        <h3>Data Sharing</h3>
+        <p>
+          We do not sell personal information. We may only share information when needed
+          to operate our services, comply with legal obligations, or use trusted service
+          providers.
+        </p>
+
+        <h3>Data Security</h3>
+        <p>
+          We take reasonable steps to protect user information from unauthorized access,
+          misuse, or disclosure.
+        </p>
+
+        <h3>Contact</h3>
+        <p>
+          For privacy-related questions, please contact us at
+          <a href="mailto:your-email@example.com">your-email@example.com</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Faj Digital Solutions. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
